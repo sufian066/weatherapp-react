@@ -1,0 +1,252 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #6c6666;
+  min-height: 100vh;
+}
+
+/* Center the app vertically & horizontally */
+.app-root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Weather container */
+.container {
+  position: relative;
+  width: 40%;
+  max-width: 600px;
+  min-width: 320px;
+
+  margin: 2rem;
+  padding: 2rem;
+
+  color: #f6fcff;
+  background-color: #7ca7bd;
+  background-size: cover;
+  background-position: center;
+
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+
+  transition: background-image 0.5s ease-in-out, transform 0.2s ease-in-out;
+}
+
+/* Subtle hover effect */
+.container:hover {
+  transform: translateY(-2px);
+}
+
+/* Dark overlay for text readability */
+.container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: inherit;
+  z-index: 1;
+}
+
+/* Ensure content is above overlay */
+.container > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Header (search + units) */
+.weather__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Search input */
+.weather__search {
+  position: relative;
+  flex: 1;
+}
+
+.weather__searchform {
+  width: 100%;
+}
+
+input {
+  border: none;
+  background: #1e1e1e;
+  outline: none;
+  color: #fff;
+  padding: 0.6rem 2.5rem 0.6rem 2.5rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+input::placeholder {
+  color: #bfbfbf;
+}
+
+/* Search icon */
+.weather__search i {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9rem;
+  color: #fff;
+}
+
+/* Units toggle */
+.weather__units {
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.weather__units span {
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.weather__units span.active {
+  background: #f5ecec;
+  color: #1e1e1e;
+  font-weight: 600;
+}
+
+/* Error & placeholder text */
+.error,
+.placeholder-text {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.95rem;
+  background: rgba(255, 0, 0, 0.2);
+  color: #ffeaea;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+}
+
+.placeholder-text {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* Weather body */
+.weather__body {
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
+.weather__city {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.weather__datetime {
+  margin-bottom: 1.5rem;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+.weather__forecast {
+  background: #1e1e1e;
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  text-transform: capitalize;
+  margin-bottom: 1rem;
+}
+
+.weather__icon img {
+  width: 90px;
+}
+
+.weather__temperature {
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin: 0.75rem 0;
+}
+
+.weather__minmax {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.weather__minmax p {
+  font-size: 0.9rem;
+}
+
+/* Info cards grid */
+.weather__info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.weather__card {
+  display: flex;
+  align-items: center;
+  background: #596b6e;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+}
+
+.weather__card i {
+  font-size: 1.4rem;
+  margin-right: 0.8rem;
+}
+
+.weather__card p {
+  font-size: 0.85rem;
+}
+
+.weather__card p:first-child {
+  opacity: 0.85;
+}
+
+/* Responsive */
+@media (max-width: 936px) {
+  .container {
+    width: 90%;
+    margin: 1.5rem;
+  }
+
+  .weather__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .weather__units {
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .weather__info {
+    grid-template-columns: 1fr;
+  }
+
+  .container {
+    padding: 1.5rem;
+    
+  }
+
+  .weather__temperature {
+    font-size: 1.8rem;
+  }
+}
